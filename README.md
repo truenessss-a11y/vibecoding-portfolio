@@ -12,8 +12,9 @@ HR 실무자(평가·보상·HRM 11년)가 **Claude Code를 활용한 바이브�
 | 프로젝트 | 한 줄 소개 | 기간 | 기록 | 바로가기 |
 |---|---|---|---|---|
 | **NextMove 커리어 진단 서비스** | 직장인의 "이직 고민부터 퇴사까지"를 돕는 4단계 진단 웹서비스 (3인 팀 사이드 프로젝트) | 2026.11~ | 커밋 57개 · 설계 문서 8개 · 실행 계획 10개 · 자동 테스트 396개 | [서비스](https://nextmove-career-service.vercel.app) · [소개](projects/01-nextmove-career-service.md) |
-| **한국 산과 길 · 가을밤** (단풍 지도 2편) | 산 17곳·장거리 길 6곳의 계절별 트레킹 정보와 2026 단풍 지도, 5개 언어 | 2026.10~11 | 커밋 50개 · 설계 문서 7개 | [웹페이지](https://autumn-foliage-map2.vercel.app) · [소개](projects/02-korea-mountains-trails.md) |
-| **단풍 지도 2026** (1편) | 산 17곳의 단풍 예상 시기와 명소를 지도 한 장으로 | 2026.10~11 | 커밋 16개 · 설계 문서 1개 | [소개](projects/02-korea-mountains-trails.md#1편-단풍-지도-2026) |
+| **Slime Note** | 게임 슬라임 합성식을 한국어·영어로 찾는 팬 사이트. 사용자 제보·관리자 검증·방문 통계 등 운영 도구 포함 | 2026.11~ | 커밋 206개 · 설계 문서 14개 · 실행 계획 13개 · 자동 테스트 817개 | [사이트](https://slime-note.vercel.app) · [소개](projects/02-slime-note.md) |
+| **한국 산과 길 · 가을밤** (단풍 지도 2편) | 산 17곳·장거리 길 6곳의 계절별 트레킹 정보와 2026 단풍 지도, 5개 언어 | 2026.10~11 | 커밋 50개 · 설계 문서 7개 | [웹페이지](https://autumn-foliage-map2.vercel.app) · [소개](projects/03-korea-mountains-trails.md) |
+| **단풍 지도 2026** (1편) | 산 17곳의 단풍 예상 시기와 명소를 지도 한 장으로 | 2026.10~11 | 커밋 16개 · 설계 문서 1개 | [소개](projects/03-korea-mountains-trails.md#1편-단풍-지도-2026) |
 
 ![한국 산과 길 · 가을밤 — 단풍 화면](assets/screenshots/map2-foliage.png)
 
@@ -39,6 +40,7 @@ flowchart LR
   - API 키는 코드에 쓰지 않고 환경 변수로만 다룹니다. 원본 저장소는 비공개로 관리합니다.
   - 배포·푸시 전에는 비밀 값·개인정보가 들어 있지 않은지 체크리스트로 확인합니다.
   - AI 사용량은 하루 횟수로 제한하고, 접속 IP는 원래 값을 알 수 없게 바꿔서(해시) 기록합니다.
+  - 관리자 권한 확인은 서버에서만 하고, 개인정보는 필요한 만큼만 모아 보관 기간이 지나면 자동으로 지웁니다.
 
 자세한 내용: [일하는 방식](process/how-i-work.md) · [실제 설계 문서 예시](process/samples/design-doc-share.md) · [실제로 입력한 프롬프트 기록](process/samples/prompts-autumn-foliage-map.md)
 
@@ -52,6 +54,7 @@ flowchart LR
 | 숫자보다 개선 방향이 중요한 피드백 | 점수 대신 "잘 썼어요 / 보완하면 좋아요 / 꼭 고쳐요" 3단계로 결과 제공 |
 | 노동법 정보는 정확해야 한다 | 퇴직금·연차수당은 AI 없이 **정해진 공식으로 계산**하고 근거 조문(근로기준법·근로자퇴직급여 보장법)을 함께 표시 |
 | 보상 데이터는 공신력이 중요 | 연봉 진단은 한국고용정보원 임금직업포털의 **공공 임금 통계**로 시장 대비 위치 계산 |
+| 민감정보를 다루는 HR 시스템 운영 원칙 | Slime Note에 권한 분리, 비밀 값 서버 보관, 최소 수집, 가명 처리, 보관 기간 후 자동 삭제, 반영 전 미리보기·반영 취소 적용 |
 
 ---
 
@@ -66,4 +69,4 @@ flowchart LR
 
 > 원본 프로젝트 저장소는 비공개로 관리합니다. 특히 NextMove는 팀 프로젝트라서 소스 코드 대신 기능·구조·개발 과정을 정리했습니다.
 
-**사용 도구:** Claude Code (superpowers 플러그인) · Next.js · TypeScript · Vitest · Supabase · Upstage AI API · Vercel · GitHub
+**사용 도구:** Claude Code (superpowers 플러그인) · Next.js · TypeScript · Vitest · Supabase · Upstage AI API · Google Places API · Vercel · GitHub
